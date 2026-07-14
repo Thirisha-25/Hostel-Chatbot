@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Hostel Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#60a5fa',
+                        light: '#eff6ff',
+                        dark: '#0c1e3e'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        .nav-link:hover {
+            background-color: rgba(30, 64, 175, 0.1);
+            border-radius: 0.5rem;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Login Page -->
+    <div id="loginPage" class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-primary p-6 text-center">
+                <div class="mx-auto bg-white p-3 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                    <i class="fas fa-building text-primary text-2xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white">Sri Ramakrishna new ladies hostel</h2>
+                <p class="text-blue-100 mt-1">Student Support & Complaint Management</p>
+            </div>
+           
+            <div class="p-8">
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Student ID</label>
+                        <input type="text" id="studentId" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your Student ID" required>
+                    </div>
+                   
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" id="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your password" required>
+                    </div>
+                   
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input id="remember-me" type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                        </div>
+                        <div class="text-sm">
+                            <a href="#" class="font-medium text-primary hover:text-secondary">Forgot password?</a>
+                        </div>
+                    </div>
+                   
+                    <button type="submit" class="w-full bg-primary hover:bg-blue-800 text-white py-3 px-4 rounded-lg font-medium transition duration-300 btn-primary">
+                        Sign In
+                    </button>
+                </form>
+               
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Don't have an account?
+                        <a href="#" class="font-medium text-primary hover:text-secondary">Contact Admin</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="hidden min-h-screen bg-gray-50">
+        <!-- Header Navigation -->
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <i class="fas fa-building text-primary text-xl mr-2"></i>
+                            <span class="text-xl font-bold text-dark">SmartHostel</span>
+                        </div>
+                        <nav class="ml-10 flex space-x-8">
+                            <button onclick="showPage('home')" class="nav-link flex items-center px-1 pt-1 border-b-2 border-primary text-sm font-medium text-dark">
+                                <i class="fas fa-home mr-2"></i> Home
+                            </button>
+                            <button onclick="showPage('complaint')" class="nav-link flex items-center px-1 pt-1 border-b-2 border-transparent hover:border-primary text-sm font-medium text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-exclamation-triangle mr-2"></i> Complaint
+                            </button>
+                        </nav>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <button onclick="logout()" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Home Page -->
+                <div id="homePage" class="hidden slide-in">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900">Welcome to Sri Ramakrishna new ladies hostel</h1>
+                        <p class="mt-2 text-gray-600">Your dedicated platform for student support and complaint management</p>
+                    </div>
+
+                    <!-- Welcome Card -->
+                    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <i class="fas fa-user-friends text-primary text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h2 class="text-xl font-semibold text-gray-900">Student Dashboard</h2>
+                                <p class="mt-2 text-gray-600">Hello, welcome back! Here you can access all hostel services and manage your complaints.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-md p-6 card-hover cursor-pointer" onclick="showPage('infrastructure')">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-100 text-primary mb-4">
+                                <i class="fas fa-home text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900">Infrastructure</h3>
+                            <p class="mt-2 text-gray-600 text-sm">View hostel facilities and amenities</p>
+                        </div>
+                       
+                        <div class="bg-white rounded-xl shadow-md p-6 card-hover cursor-pointer" onclick="showPage('fees')">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-green-100 text-green-600 mb-4">
+                                <i class="fas fa-file-invoice-dollar text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900">Fees Structure</h3>
+                            <p class="mt-2 text-gray-600 text-sm">Check current hostel fees and payment details</p>
+                        </div>
+                       
+                        <div class="bg-white rounded-xl shadow-md p-6 card-hover cursor-pointer" onclick="showPage('menu')">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-yellow-100 text-yellow-600 mb-4">
+                                <i class="fas fa-utensils text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900">Food Menu</h3>
+                            <p class="mt-2 text-gray-600 text-sm">View daily meal options and nutrition details</p>
+                        </div>
+                       
+                        <div class="bg-white rounded-xl shadow-md p-6 card-hover cursor-pointer" onclick="showPage('contact')">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-lg bg-purple-100 text-purple-600 mb-4">
+                                <i class="fas fa-phone-alt text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-medium text-gray-900">Contact Info</h3>
+                            <p class="mt-2 text-gray-600 text-sm">Get in touch with hostel staff and administration</p>
+                        </div>
+                    </div>
+
+                    <!-- Featured Images -->
+                    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-4">Hostel Overview</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="relative rounded-lg overflow-hidden h-64">
+                                <img src="https://cache.careers360.mobi/media/presets/720X480/colleges/social-media/media-gallery/7502/2018/10/10/Hostel%20Of%20Sri%20Ramakrishna%20College%20of%20Arts%20and%20Science%20for%20Women,%20Coimbatore_Hostel.png" alt="Hostel Interior" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                                    <p class="text-white font-medium">Modern Hostel Facilities</p>
+                                </div>
+                            </div>
+                            <div class="relative rounded-lg overflow-hidden h-64">
+                                <img src="https://finebizz.com/uploads/addss_images/1746947324_68204cfc8031e.jpg" alt="Hostel Room" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                                    <p class="text-white font-medium">Student Accommodation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infrastructure Page -->
+                <div id="infrastructurePage" class="hidden slide-in">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900">Hostel Infrastructure</h1>
+                        <p class="mt-2 text-gray-600">Explore our modern facilities and amenities provided for students</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-4">Facilities Overview</h2>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>24/7 Security and Surveillance</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Laundry Services</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Gym and Fitness Center</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Study Areas</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                    <span>Medical Facilities</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-4">Gallery</h2>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="rounded-lg overflow-hidden h-40">
+                                    <img src="https://images.unsplash.com/photo-1563492065551-6c2b7b21c95a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Gym" class="w-full h-full object-cover">
+                                </div>
+                                <div class="rounded-lg overflow-hidden h-40">
+                                    <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Library" class="w-full h-full object-cover">
+                                </div>
+                                <div class="rounded-lg overflow-hidden h-40">
+                                    <img src="https://images.unsplash.com/photo-1523770991831-4d0332c10e59?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Common Room" class="w-full h-full object-cover">
+                                </div>
+                                <div class="rounded-lg overflow-hidden h-40">
+                                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Lobby" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fees Page -->
+                <div id="feesPage" class="hidden slide-in">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900">Fees Structure</h1>
+                        <p class="mt-2 text-gray-600">Current hostel fee structure and payment details</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <div class="bg-gray-50 px-6 py-4 border-b">
+                            <h2 class="text-lg font-semibold text-gray-900">Hostel Fees</h2>
+                        </div>
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead class="bg-gray-50">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room Type</th>
+                                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"> Fee</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Six Occupancy</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₹40,000/semester</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Limited</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="mt-8">
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Payment Information</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <h4 class="font-medium text-gray-900 mb-2">Payment Methods</h4>
+                                        <ul class="space-y-2 text-sm text-gray-600">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                                <span>Online Bank Transfer</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                                <span>UPI Payments</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                                <span>Mobile Wallets</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                                <span>Cash at Reception</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4">
+                                        <h4 class="font-medium text-gray-900 mb-2">Important Dates</h4>
+                                        <ul class="space-y-2 text-sm text-gray-600">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-calendar-alt text-blue-500 mt-1 mr-2"></i>
+                                                <span>Due Date: 5th of every six month</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Menu Page -->
+                <div id="menuPage" class="hidden slide-in">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900">Food Menu</h1>
+                        <p class="mt-2 text-gray-600">Daily meal plans and nutritional information</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 bg-white rounded-xl shadow-md overflow-hidden">
+                            <div class="bg-gray-50 px-6 py-4 border-b">
+                                <h2 class="text-lg font-semibold text-gray-900">Today's Menu</h2>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div>
+                                        <h3 class="text-xl font-medium text-gray-900">Breakfast</h3>
+                                        <p class="text-gray-600">7:00 AM - 9:00 AM</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                            <i class="fas fa-leaf mr-1"></i> Vegetarian
+                                        </span>
+                                    </div>
+                                </div>
+                               
+                                <div class="space-y-4">
+                                    <div class="flex items-center p-4 border border-gray-200 rounded-lg">
+                                        <div class="flex-shrink-0">
+                                            <img src="https://tse1.mm.bing.net/th/id/OIP.x4uTdLXhkQvVemkZbCwU-AHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Idli" class="w-16 h-16 rounded-lg object-cover">
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-900">Idli Sambar</h4>
+                                            <p class="text-sm text-gray-600">Steamed rice cakes with sambar and coconut chutney</p>
+                                        </div>
+                                    </div>
+                                   
+                                    <div class="flex items-center p-4 border border-gray-200 rounded-lg">
+                                        <div class="flex-shrink-0">
+                                            <img src="https://static.toiimg.com/photo/68198640.cms" alt="Bread Jam" class="w-16 h-16 rounded-lg object-cover">
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-900">Bread Jam</h4>
+                                            <p class="text-sm text-gray-600">Wheat bread and Mixed fruit jam</p>
+                                        </div>
+                                    </div>
+                                </div>
+                               
+                                <div class="mt-8">
+                                    <div class="flex justify-between items-center mb-6">
+                                        <div>
+                                            <h3 class="text-xl font-medium text-gray-900">Lunch</h3>
+                                            <p class="text-gray-600">12:00 PM -2.00 PM</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                                <i class="fas fa-leaf mr-1"></i> Mixed
+                                            </span>
+                                        </div>
+                                    </div>
+                                   
+                                    <div class="space-y-4">
+                                        <div class="flex items-center p-4 border border-gray-200 rounded-lg">
+                                            <div class="flex-shrink-0">
+                                                <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/06/mushroom-biryani-680x1020.jpg" alt="Rice" class="w-16 h-16 rounded-lg object-cover">
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-medium text-gray-900">Mushroom Biryani</h4>
+                                                <p class="text-sm text-gray-600">Fragrant rice dish with mushroom</p>
+                                            </div>
+                                        </div>
+                                       
+                                        <div class="flex items-center p-4 border border-gray-200 rounded-lg">
+                                            <div class="flex-shrink-0">
+                                                <img src="https://st2.depositphotos.com/5653638/11521/i/950/depositphotos_115213758-stock-photo-dal-chawal-dal-fry-rice.jpg" alt="Dal" class="w-16 h-16 rounded-lg object-cover">
+                                            </div>
+                                            <div class="ml-4">
+                                                <h4 class="font-medium text-gray-900">Dal Tadka</h4>
+                                                <p class="text-sm text-gray-600">Lentil curry with tempering</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h2 class="text-lg font-semibold text-gray-900 mb-4">Nutrition Info</h2>
+                            <div class="space-y-4">
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h3 class="font-medium text-gray-900 mb-2">Calories Per Meal</h3>
+                                    <p class="text-gray-600">Breakfast: 450 calories</p>
+                                    <p class="text-gray-600">Lunch: 600 calories</p>
+                                    <p class="text-gray-600">Dinner: 500 calories</p>
+                                </div>
+                               
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h3 class="font-medium text-gray-900 mb-2">Special Diet Options</h3>
+                                    <ul class="space-y-2 text-sm text-gray-600">
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Vegan Meals Available</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Gluten-Free Options</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                                            <span>Halal Food</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                               
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <h3 class="font-medium text-gray-900 mb-2">Menu Schedule</h3>
+                                    <p class="text-sm text-gray-600">Monday - Friday</p>
+                                    <p class="text-sm text-gray-600">Saturday - Sunday: Special dishes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Page -->
+                <div id="contactPage" class="hidden slide-in">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900">Contact Information</h1>
+                        <p class="mt-2 text-gray-600">Get in touch with hostel administration and staff</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 bg-white rounded-xl shadow-md p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-4">Administration Contacts</h2>
+                           
+                            <div class="space-y-6">
+                                <div class="flex items-start p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-blue-100 p-3 rounded-full">
+                                            <i class="fas fa-user text-primary"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="font-medium text-gray-900">Hostel Manager</h3>
+                                        <p class="text-gray-600">Mrs. Mariyam</p>
+                                        <p class="text-sm text-gray-500 mt-1">+91 96774 15969</p>
+                                        <p class="text-sm text-gray-500">hostelmanager@smartcollege.edu.in</p>
+                                    </div>
+                                </div>
+                               
+                                <div class="flex items-start p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-green-100 p-3 rounded-full">
+                                            <i class="fas fa-user text-green-600"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="font-medium text-gray-900">Security Officer</h3>
+                                        <p class="text-gray-600">Mr. Suresh Patel</p>
+                                        <p class="text-sm text-gray-500 mt-1">+91 98765 43211</p>
+                                        <p class="text-sm text-gray-500">security@smartcollege.edu.in</p>
+                                    </div>
+                                </div>
+                               
+                                <div class="flex items-start p-4 border border-gray-200 rounded-lg">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-yellow-100 p-3 rounded-full">
+                                            <i class="fas fa-user-md text-yellow-600"></i>
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <h3 class="font-medium text-gray-900">Medical Officer</h3>
+                                        <p class="text-gray-600">Dr. Priya Sharma</p>
+                                        <p class="text-sm text-gray-500 mt-1">+91 98765 43212</p>
+                                        <p class="text-sm text-gray-500">medical@smartcollege.edu.in</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="bg-white rounded-xl shadow-md p-6">
+                            <h2 class="text-xl font-semibold text-gray-900 mb-4">Office Hours</h2>
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Monday - Friday</span>
+                                    <span class="font-medium">9:00 AM - 5:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Saturday</span>
+                                    <span class="font-medium">9:00 AM - 1:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Sunday</span>
+                                    <span class="font-medium">Closed</span>
+                                </div>
+                            </div>
+                           
+                            <div class="mt-8">
+                                <h3 class="font-medium text-gray-900 mb-4">Emergency Contact</h3>
+                                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-exclamation-triangle text-red-500 text-xl mr-3"></i>
+                                        <div>
+                                            <p class="font-medium text-red-800">24/7 Emergency Help Line</p>
+                                            <p class="text-red-600">+91 11 2345 6789</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div class="mt-8">
+                                <h3 class="font-medium text-gray-900 mb-4">Location</h3>
+                                <div class="bg-gray-100 rounded-lg p-4">
+                                    <p class="text-gray-700">Smart College Hostel</p>
+                                    <p class="text-gray-700">College Road, Smart City</p>
+                                    <p class="text-gray-700">Phone: +91 98765 43210</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complaint Management Page -->
+                <div id="complaintPage" class="hidden slide-in">
+                    <div class="mb-8">
+                        <h1 class="text-3xl font-bold text-gray-900">Complaint Management</h1>
+                        <p class="mt-2 text-gray-600">Submit your complaints and get them resolved quickly</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <form id="complaintForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Complaint Category</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors" onclick="selectComplaintType('Maintenance')">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-tools text-primary text-xl mr-3"></i>
+                                            <span>Maintenance Issues</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors" onclick="selectComplaintType('Hygiene')">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-bath text-primary text-xl mr-3"></i>
+                                            <span>Hygiene & Cleaning</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors" onclick="selectComplaintType('Security')">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-shield-alt text-primary text-xl mr-3"></i>
+                                            <span>Security Concerns</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors" onclick="selectComplaintType('Food')">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-utensils text-primary text-xl mr-3"></i>
+                                            <span>Food & Dining</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors" onclick="selectComplaintType('Noise')">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-volume-up text-primary text-xl mr-3"></i>
+                                            <span>Noise Complaints</span>
+                                        </div>
+                                    </div>
+                                    <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary transition-colors" onclick="selectComplaintType('Others')">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-question-circle text-primary text-xl mr-3"></i>
+                                            <span>Other Issues</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                           
+                            <div id="complaintDetails" class="hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Complaint Details</label>
+                                <textarea id="complaintText" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Please provide detailed information about your complaint..."></textarea>
+                            </div>
+                           
+                            <div id="otherComplaintSection" class="hidden">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Describe Your Issue</label>
+                                <textarea id="otherComplaintText" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Please describe your complaint in detail..."></textarea>
+                            </div>
+                           
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Upload Photos (Optional)</label>
+                                <div class="flex items-center justify-center w-full">
+                                    <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                            <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl mb-2"></i>
+                                            <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                                            <p class="text-xs text-gray-500">PNG, JPG up to 10MB</p>
+                                        </div>
+                                        <input type="file" class="hidden" accept="image/*">
+                                    </label>
+                                </div>
+                            </div>
+                           
+                            <div class="flex justify-end">
+                                <button type="submit" class="bg-primary hover:bg-blue-800 text-white py-3 px-6 rounded-lg font-medium transition duration-300 btn-primary">
+                                    Submit Complaint
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="chatbotWidget" class="fixed bottom-4 right-4 w-80 bg-white shadow-lg rounded-xl flex flex-col">
+    <div class="bg-primary text-white p-4 rounded-t-xl font-semibold">Hostel Chatbot</div>
+    <div id="chatMessages" class="p-4 flex-1 overflow-y-auto h-64 space-y-2"></div>
+    <div class="p-2 border-t border-gray-200 flex">
+        <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 px-3 py-2 border rounded-l-lg focus:outline-none focus:ring-2 focus:ring-primary">
+        <button id="sendBtn" class="bg-primary text-white px-4 rounded-r-lg hover:bg-blue-800">Send</button>
+    </div>
+</div>
+
+    <script>
+        // Show specific page
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('[id$="Page"]');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+           
+            // Show selected page
+            document.getElementById(pageId + 'Page').classList.remove('hidden');
+        }
+
+        // Handle login form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('studentId').value;
+            const password = document.getElementById('password').value;
+           
+            // Simple validation
+            if(studentId && password) {
+                // Hide login page and show dashboard
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+               
+                // Show home page by default
+                showPage('home');
+            } else {
+                alert('Please enter valid credentials');
+            }
+        });
+
+        // Handle logout
+        function logout() {
+            if(confirm('Are you sure you want to logout?')) {
+                document.getElementById('dashboard').classList.add('hidden');
+                document.getElementById('loginPage').classList.remove('hidden');
+                document.getElementById('loginForm').reset();
+            }
+        }
+
+        // Handle complaint type selection
+        function selectComplaintType(type) {
+            // Remove active state from all cards
+            const cards = document.querySelectorAll('.border');
+            cards.forEach(card => {
+                card.classList.remove('border-primary', 'bg-blue-50');
+            });
+           
+            // Add active state to selected card
+            event.currentTarget.classList.add('border-primary', 'bg-blue-50');
+           
+            const complaintDetails = document.getElementById('complaintDetails');
+            const otherComplaintSection = document.getElementById('otherComplaintSection');
+           
+            if(type === 'Others') {
+                complaintDetails.classList.add('hidden');
+                otherComplaintSection.classList.remove('hidden');
+                document.getElementById('otherComplaintText').required = true;
+                document.getElementById('complaintText').required = false;
+            } else {
+                complaintDetails.classList.remove('hidden');
+                otherComplaintSection.classList.add('hidden');
+                document.getElementById('complaintText').required = true;
+                document.getElementById('otherComplaintText').required = false;
+            }
+        }
+
+        // Handle complaint form submission
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const complaintType = document.querySelector('.border-primary')?.textContent.trim();
+            const complaintText = document.getElementById('complaintText').value || document.getElementById('otherComplaintText').value;
+           
+            if(complaintType && complaintText) {
+                alert('Complaint submitted successfully!\nWe will resolve your issue soon.');
+                this.reset();
+                // Reset selection
+                document.querySelectorAll('.border').forEach(card => {
+                    card.classList.remove('border-primary', 'bg-blue-50');
+                });
+                document.getElementById('complaintDetails').classList.add('hidden');
+                document.getElementById('otherComplaintSection').classList.add('hidden');
+            } else {
+                alert('Please select a complaint category and provide details');
+            }
+        });
+
+        // Initialize with home page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide dashboard initially
+            document.getElementById('dashboard').classList.add('hidden');
+        });
+    const chatbotResponses = {
+        "hi": "Hello! Welcome to Sri Ramakrishna Ne Ladies Hostel. How can I help you today?",
+        "hello": "Hello! How can I assist you regarding the hostel?",
+        "hey": "Hey! Do you have any questions about the hostel facilities or rules?",
+        "thank": "You're welcome! 😊 Do you have any more questions?",
+        "apply": "You can apply for a hostel room by visiting the college or hostel directly.",
+        "fee": "The hostel fee is 40,000 INR per semester and 80,000 INR per year.",
+        "late payment": "Yes, there are penalties for late payment of fees.",
+        "change room": "Room changes are allowed only in some cases, subject to availability.",
+        "single room": "Currently, only shared rooms are available.",
+        "roommate": "6 Roommates per room of same department",
+        "furnished": "Yes, all rooms are furnished.",
+        "wifi": "Wi-Fi is not available in rooms/hostel campus",
+        "furniture": "You may bring personal items, but not heavy or large furniture or devices.",
+        "food menu": "Please do check the entire food menu in the hostel website",
+        "warden": "There are 2 wardens who maintain and supervise all students.",
+        "laundry": "Yes, students can use the washing machine or wash clothes by hand; it is self-service.",
+        "common area": "Yes, there are common areas for students to study or relax.",
+        "mess": "The hostel has a mess that provides meals to students.",
+        "gym": "Yes, gym and sports facilities are available for students.",
+        "library": "Yes, students can use the hostel library and computer lab.",
+        "rules": "Students must strictly follow the hostel rules and guidelines available on the website.",
+        "security": "The hostel is highly secure, with attendance twice daily and 24/7 surveillance . Wardens and and securities are availabe 24/7.",
+        "invite": "No, visitors are allowed only in the visitor hall, not in student rooms.",
+        "leave": "Apply through the Hostel Management System with the proper leave form signed by the faculty.",
+        "maintenance": "Report any maintenance issues in the complaint notebook or contact the warden directly.",
+        "first-aid": "Yes, doctors are available in the hostel and Sri Ramakrishna Hospital is 50 meters away for emergencies.",
+        "committee": "Both hostel committees and student representatives are available to address student concerns.",
+        "extra facility": "Rooms come with 3 fans; additional facilities like AC or refrigerator are not allowed.",
+        "complaints": "Complaints or suggestions are handled with utmost priority.",
+        "cultural": "Yes, common rooms are available for cultural or extracurricular activities.",
+        "id card": "No, hostel ID or access cards are not provided.students should punch bio-metric device before leaving and after entering the hostel",
+        "cleanliness": "Housekeeping is done three times daily to maintain a clean and hygienic environment.",
+        "visitor": "Parents or guardians must have a visitor card to ensure safety during visits.",
+        "address": "The Sri Ramakrishna Ne Ladies Hostel is located at 2XGH+QJR, Dharani Nagar, Kamadhenu Nagar, Avarampalayam, Illango Nagar, Coimbatore, Tamil Nadu 641006. It is a secure and convenient location close to the college campus and local amenities.",
+        "location": "The hostel is situated at 2XGH+QJR, Dharani Nagar, Kamadhenu Nagar, Avarampalayam, Illango Nagar, Coimbatore, Tamil Nadu 641006, providing easy access to the college and nearby facilities.",
+        "faculties": "For any faculty-related queries, please contact the hostel management directly."
+    };
+
+    function getChatbotResponse(input) {
+        input = input.toLowerCase();
+
+        // Loop through keywords
+        for (let key in chatbotResponses) {
+            if (input.includes(key)) {
+                return chatbotResponses[key];
+            }
+        }
+
+        // Default fallback
+        return "Sorry, I didn't understand that. Could you please rephrase? Or visite the hostel website for the further details";
+    }
+
+    // Example usage:
+    console.log(getChatbotResponse("fee structure")); // Will match "fee" and respond
+    const sendBtn = document.getElementById('sendBtn');
+const chatInput = document.getElementById('chatInput');
+const chatMessages = document.getElementById('chatMessages');
+
+function appendMessage(sender, message) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('p-2', 'rounded-lg', 'max-w-xs', 'break-words');
+    if(sender === 'user') {
+        msgDiv.classList.add('bg-blue-100', 'ml-auto', 'text-right');
+    } else {
+        msgDiv.classList.add('bg-gray-200', 'mr-auto');
+    }
+    msgDiv.textContent = message;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight; // Scroll to bottom
+}
+
+function sendMessage() {
+    const userInput = chatInput.value.trim();
+    if(userInput === "") return;
+
+    appendMessage('user', userInput);
+
+    const botResponse = getChatbotResponse(userInput);
+    setTimeout(() => {
+        appendMessage('bot', botResponse);
+    }, 500); // Small delay for realism
+
+    chatInput.value = "";
+}
+
+// Click send button
+sendBtn.addEventListener('click', sendMessage);
+
+// Press Enter key
+chatInput.addEventListener('keypress', function(e) {
+    if(e.key === 'Enter') {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+    </script>
+</body>
+</html>
